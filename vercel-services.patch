@@ -1,0 +1,38 @@
+diff --git a/vercel.json b/vercel.json
+new file mode 100644
+index 0000000..bd3882f
+--- /dev/null
++++ b/vercel.json
+@@ -0,0 +1,19 @@
++{
++  "$schema": "https://openapi.vercel.sh/vercel.json",
++  "services": {
++    "api": {
++      "root": "api",
++      "framework": "express",
++      "entrypoint": "src/server.ts"
++    },
++    "web": {
++      "root": "web",
++      "framework": "vite"
++    }
++  },
++  "rewrites": [
++    { "source": "/api/(.*)", "destination": { "service": "api" } },
++    { "source": "/health", "destination": { "service": "api" } },
++    { "source": "/(.*)", "destination": { "service": "web" } }
++  ]
++}
+diff --git a/web/src/api.ts b/web/src/api.ts
+index fd81e7b..8c7a81b 100644
+--- a/web/src/api.ts
++++ b/web/src/api.ts
+@@ -17,7 +17,7 @@ async function post<T>(url: string, body: unknown, signal?: AbortSignal): Promis
+     });
+   } catch (e) {
+     if (e instanceof DOMException && e.name === "AbortError") throw e;
+-    throw new ApiError("Can't reach the API. Is the server running on port 3000?");
++    throw new ApiError("Can't reach the API. Please try again.");
+   }
+ 
+   if (res.status === 400) {
